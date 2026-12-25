@@ -20,7 +20,7 @@
 
 - **Data-center Cooling Optimization** — DE-MRBFNN 代理模型、NSGA-III 多目標最佳化；清楚區分 CFD 模擬與場域驗證結果。
 - **Anime4K-inspired Image Enhancement** — C# / .NET 9 實作；包含亮度與 Sobel 梯度遮罩、方向性混合、線性空間混色、邊緣保護、Unsharp Mask 與 LockBits 像素處理。原始碼：[Anime4K_C_Sharp](https://github.com/joe0827joe/Anime4K_C_Sharp)。
-- **PackingAutoRecorder** — 持續開發中的 Windows 桌面錄影系統，展示攝影機生命週期、安裝更新、CI/CD、實機驗收及 Telemetry 等工程工作。專案細節不公開，首頁僅呈現經確認可公開的高層次資訊。
+- **PackingAutoRecorder** — 以 **Python + C++ / DirectShow** 建構的 Windows 條碼觸發錄影系統：Python 負責應用與流程整合，C++ / DirectShow 負責攝影機影像擷取；持續開發攝影機生命週期、安裝更新、CI/CD、實機驗收及 Telemetry。專案細節不公開，首頁僅呈現經確認可公開的高層次資訊。
 
 電腦視覺與空間感知是持續深化方向；不將尚未完成的研究或未驗證的能力包裝成成果。未完成的假設性題目不列為已完成作品；私人內部系統不公開程式碼、商業流程或未核准細節。
 
