@@ -13,7 +13,7 @@
 | Hero | Physical AI 發展方向、機器視覺／空間感知、最佳化研究、AI-native SDLC |
 | Research | 資料中心冷卻系統代理模型與多目標最佳化研究 |
 | Algorithm & Engineering Projects | Anime4K 影像處理演算法實作、PackingAutoRecorder 軟體工程案例 |
-| Engineering Methodology | 規格先行、Agent 協作、測試與交付驗證 |
+| Engineering Methodology | AI-native SDLC：開發、品質保證、治理三框架 |
 | Experience & Education | 工作經歷與學術背景 |
 
 ## 精選案例
@@ -23,6 +23,18 @@
 - **PackingAutoRecorder** — 以 **Python + C++ / DirectShow** 建構的 Windows 條碼觸發錄影系統：Python 負責應用與流程整合，C++ / DirectShow 負責攝影機影像擷取；持續開發攝影機生命週期、安裝更新、CI/CD、實機驗收及 Telemetry。專案細節不公開，首頁僅呈現經確認可公開的高層次資訊。
 
 電腦視覺與空間感知是持續深化方向；不將尚未完成的研究或未驗證的能力包裝成成果。未完成的假設性題目不列為已完成作品；私人內部系統不公開程式碼、商業流程或未核准細節。
+
+## AI-native Software Engineering
+
+以 PackingAutoRecorder 為實踐平台的三框架，是個人專案整理方法，不是業界統一標準，也不代表已達企業級治理成熟度。
+
+| Framework | 方法 | 目前狀態（依專案紀錄） |
+|---|---|---|
+| Development | SDD、Issue-driven Development、Agentic Coding、Git、Architecture Constraints、Design Patterns | 規格、任務、Agent 協作已建立；架構約束及維護性持續深化 |
+| Quality Assurance | Automated / Regression Testing、CI、Build Pipeline、CD、HCU、Acceptance、Auto Update、Telemetry | 測試、CI、建置與私人版本交付已驗證；實機驗收、更新與營運回饋閉環尚待完整驗證 |
+| Governance | Signing、Policy Gate、Human Approval、Least Privilege、Data Governance、Supply Chain Security、Audit Trail | 簽章與發布政策已有驗證；企業級權限、資料保護、資安掃描、稽核及責任歸屬仍待深化 |
+
+發展順序：先建立安全的既有軟體轉換路徑，再於已建立的安全邊界內提升 Agent 開發效率。後續評估 DLP、SAST/DAST、Dependency Scanning、Rollback、Canary Release、工程成本效益與人員接手維護能力。這些是待深化項目，不列為已完成成果。
 
 ## 技術與建置
 
