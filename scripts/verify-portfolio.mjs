@@ -52,7 +52,7 @@ assert.ok(!html.includes('github.com/ematchorganization/WMS_Center'), 'Never exp
 assert.ok(!(JSON.stringify(resume).includes('github.com/ematchorganization/WMS_Center')), 'Private WMS URL must not appear in resume PDF source');
 assert.ok(html.includes('class="project-private-note"'), 'Ongoing software project should be marked without a public source link');
 assert.ok(html.includes('Anime4K') && html.includes('Sobel') && html.includes('Unsharp Mask') && html.includes('LockBits'), 'Anime4K should demonstrate concrete image-processing algorithms');
-assert.ok(html.includes('PackingAutoRecorder') && html.includes('Field pilot validation'), 'PackingAutoRecorder should be presented as an ongoing engineering project');
+assert.ok(html.includes('PackingAutoRecorder') && html.includes('Pilot validation'), 'PackingAutoRecorder should be presented as an ongoing engineering project');
 assert.ok(html.includes('id="methodology"') && html.includes('Agentic Coding') && html.includes('Verification &amp; Delivery'), 'Engineering methodology section should be present');
 assert.ok(!html.includes('PCB Hybrid AOI') && !html.includes('CommerceOS'), 'Unfinished or non-public projects must not appear as portfolio projects');
 
