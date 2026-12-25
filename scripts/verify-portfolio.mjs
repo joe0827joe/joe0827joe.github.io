@@ -252,8 +252,10 @@ try {
   assert.equal(await desktop.locator('html').getAttribute('lang'), 'en');
   assert.equal(await desktop.locator('[data-language="en"]').getAttribute('aria-pressed'), 'true');
   assert.match(await desktop.locator('#hero-title').innerText(), /From Perception/);
+  assert.equal(await desktop.title(), 'Joe Hsu | Toward Physical AI');
   assert.equal(await desktop.locator('.hero-buttons a[href="#projects"]').count(), 1);
   await desktop.locator('[data-language="zh"]').click();
+  assert.equal(await desktop.title(), '許應良 Joe Hsu｜Toward Physical AI');
   assert.equal(await desktop.locator('.header-resume').getAttribute('href'), 'resume.html');
 
   const noJavaScript = await browser.newPage({ viewport: { width: 1280, height: 800 }, javaScriptEnabled: false });
