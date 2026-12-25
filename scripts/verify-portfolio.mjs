@@ -22,6 +22,22 @@ assert.equal(resume.experience[0].end.zh, '2026/12');
 assert.equal(resume.profile.title.en, 'Machine Vision & Applied Engineering');
 assert.ok(resume.projects.some(project => project.name.en.includes('Anime4K')));
 assert.ok(resume.projects.some(project => project.name.en === 'PackingAutoRecorder'));
+const anime4kProject = resume.projects.find(project => project.name.en.includes('Anime4K'));
+const packingRecorderProject = resume.projects.find(project => project.name.en === 'PackingAutoRecorder');
+assert.ok(anime4kProject.stack.includes('C#') && anime4kProject.stack.includes('.NET 9'),
+  'C# / .NET 9 should remain attributed to Anime4K');
+assert.ok(packingRecorderProject.stack.includes('Python') && packingRecorderProject.stack.includes('C++ / DirectShow'),
+  'PackingAutoRecorder must be represented as Python + C++ / DirectShow');
+assert.ok(!packingRecorderProject.stack.includes('C#'),
+  'C# must not be attributed to PackingAutoRecorder');
+const packingRecorderCardStart = html.indexOf('<h3>PackingAutoRecorder</h3>');
+const packingRecorderCardEnd = html.indexOf('</article>', packingRecorderCardStart);
+const packingRecorderCard = html.slice(packingRecorderCardStart, packingRecorderCardEnd);
+assert.ok(packingRecorderCard.includes('<span>Python</span>') &&
+  packingRecorderCard.includes('<span>C++ / DirectShow</span>'),
+  'Homepage PackingAutoRecorder card must show Python + C++ / DirectShow');
+assert.ok(!packingRecorderCard.includes('<span>C#</span>'),
+  'Homepage must not show C# as a PackingAutoRecorder technology');
 assert.ok(!JSON.stringify(resume.projects).includes('AOI'), 'Unfinished AOI concept must not appear as a completed résumé project');
 assert.ok(html.includes('9.2%') && html.includes('7%'));
 assert.ok(!html.includes('2023/07 – 至今'));
@@ -56,7 +72,11 @@ assert.ok(!(JSON.stringify(resume).includes('github.com/ematchorganization/WMS_C
 assert.ok(html.includes('class="project-private-note"'), 'Ongoing software project should be marked without a public source link');
 assert.ok(html.includes('Anime4K') && html.includes('Sobel') && html.includes('Unsharp Mask') && html.includes('LockBits'), 'Anime4K should demonstrate concrete image-processing algorithms');
 assert.ok(html.includes('PackingAutoRecorder') && html.includes('Pilot validation'), 'PackingAutoRecorder should be presented as an ongoing engineering project');
-assert.ok(html.includes('id="methodology"') && html.includes('Agentic Coding') && html.includes('Verification &amp; Delivery'), 'Engineering methodology section should be present');
+assert.ok(html.includes('id="methodology"') && html.includes('Agentic Coding'), 'Engineering methodology section should be present');
+for (const framework of ['development', 'quality', 'governance']) {
+  assert.ok(html.includes('data-framework="' + framework + '"'), 'Missing AI-native framework: ' + framework);
+}
+assert.ok(html.includes('NEXT / ENTERPRISE-READY') && html.includes('非業界統一標準'), 'Distinguish project practice from enterprise-readiness goals');
 assert.ok(!html.includes('PCB Hybrid AOI') && !html.includes('CommerceOS'), 'Unfinished or non-public projects must not appear as portfolio projects');
 
 for (const href of ['resume.html', 'Joe_Hsu_Resume_ZH.pdf', 'Joe_Hsu_Resume_EN.pdf', 'styles.css', 'script.js', 'assets/joe-hsu-profile.webp']) {
@@ -164,7 +184,7 @@ try {
   assert.equal(await desktop.locator('.hero-headline-line').count(), 2);
   assert.equal(await desktop.locator('.hero-narrative p').count(), 1);
   assert.equal(await desktop.locator('.hero-capability').count(), 4);
-  assert.match(await desktop.locator('#methodology-title').innerText(), /規格、Agent 與工程驗證|Specification, Agents & Verification/);
+  assert.match(await desktop.locator('#methodology-title').innerText(), /AI 原生軟體工程|AI-native Software Engineering/);
   assert.equal(await desktop.locator('#motion-replay, #motion-toggle, #motion-preference-note').count(), 0);
   assert.equal(await desktop.locator('.hero-buttons a').count(), 2);
   assert.equal(await desktop.locator('.hero-buttons a[href="#case-study"]').count(), 1);
@@ -203,6 +223,11 @@ try {
   assert.equal(await desktop.locator('#approach').count(), 0, 'Remove repeated capability cards');
   assert.equal(await desktop.locator('.project-card').count(), 2);
   assert.equal(await desktop.locator('.method-card').count(), 3);
+  for (const framework of ['development', 'quality', 'governance']) {
+    assert.equal(await desktop.locator('.method-card[data-framework="' + framework + '"]').count(), 1);
+  }
+  assert.equal(await desktop.locator('.method-card .method-evidence').count(), 3);
+  assert.equal(await desktop.locator('.method-roadmap').count(), 1);
   assert.equal(await desktop.locator('.portrait-caption').count(), 0, 'No repeated portrait identity labels');
   assert.equal(await desktop.locator('.hero-mini').count(), 0, 'No second skills list in the hero');
   assert.equal(await desktop.locator('.case-method').count(), 0, 'Diagram is the single model pipeline illustration');

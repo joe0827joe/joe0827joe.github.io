@@ -217,7 +217,7 @@
       },
       "featured": false,
       "stack": [
-        "C#",
+        "Python",
         "C++ / DirectShow",
         "Windows",
         "CI/CD",
@@ -226,8 +226,8 @@
       "link": null,
       "bullets": [
         {
-          "zh": "開發條碼觸發錄影工具，持續完善攝影機生命週期、安裝更新、CI/CD、實機驗收與 Telemetry；目前進行現場 Pilot 驗證。",
-          "en": "Built a barcode-triggered Windows recording tool; ongoing work covers camera lifecycle, installer/updater, CI/CD, hardware acceptance and telemetry during a field pilot."
+          "zh": "以 Python 建構條碼觸發錄影應用與流程整合，搭配 C++ / DirectShow 進行攝影機影像擷取；持續完善相機生命週期、安裝更新、CI/CD、Telemetry 與現場 Pilot 驗證。",
+          "en": "Developing a barcode-triggered Windows recording system with Python application and workflow integration, plus C++ / DirectShow camera capture. Ongoing work covers camera lifecycle, installer/updater, CI/CD, telemetry and field-pilot validation."
         }
       ]
     }

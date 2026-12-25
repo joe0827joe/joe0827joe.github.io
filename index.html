@@ -63,7 +63,7 @@
   <div class="reading-progress" aria-hidden="true" id="reading-progress"></div>
   <header class="site-header">
     <div class="shell nav-shell">
-      <a class="brand" href="#top" aria-label="Joe Hsu Home"><span class="brand-mark">J<span class="brand-dot">.</span></span><span class="brand-copy"><strong>JOE HSU</strong><small>APPLIED AI &amp; VISION</small></span></a>
+      <a class="brand" href="#top" aria-label="Joe Hsu Home"><span class="brand-mark">J<span class="brand-dot">.</span></span><span class="brand-copy"><strong>JOE HSU</strong><small>MACHINE VISION &amp; ENGINEERING</small></span></a>
       <nav class="desktop-nav" aria-label="Main navigation">
         
         <a href="#case-study"><span data-zh="研究與演算法" data-en="Research">研究與演算法</span></a>
@@ -176,8 +176,8 @@
             <div class="project-top"><span class="project-number">02</span><span class="project-kind" data-zh="桌面軟體 · 持續開發" data-en="Desktop Software · Ongoing">桌面軟體 · 持續開發</span></div>
             <div class="project-content">
               <h3>PackingAutoRecorder</h3>
-              <p data-zh="條碼觸發錄影工具，涵蓋相機擷取、安裝更新、CI/CD 與現場 Pilot 驗證。" data-en="Barcode-triggered recording app covering camera capture, installer/updater, CI/CD and field-pilot validation.">條碼觸發錄影工具，涵蓋相機擷取、安裝更新、CI/CD 與現場 Pilot 驗證。</p>
-              <div class="project-tech"><span>C#</span><span>C++ / DirectShow</span><span>Windows</span><span>CI/CD</span><span>Telemetry</span></div>
+              <p data-zh="以 Python 建構條碼觸發錄影應用與流程整合，搭配 C++ / DirectShow 擷取攝影機影像；涵蓋安裝更新、CI/CD 與現場 Pilot 驗證。" data-en="Python application and workflow integration with C++ / DirectShow camera capture; includes installer/updater, CI/CD and field-pilot validation.">以 Python 建構條碼觸發錄影應用與流程整合，搭配 C++ / DirectShow 擷取攝影機影像；涵蓋安裝更新、CI/CD 與現場 Pilot 驗證。</p>
+              <div class="project-tech"><span>Python</span><span>C++ / DirectShow</span><span>Windows</span><span>CI/CD</span><span>Telemetry</span></div>
             </div>
             <p class="project-private-note" data-zh="持續開發 · Pilot 驗證中" data-en="Ongoing · Pilot validation">持續開發 · Pilot 驗證中</p>
           </article>
@@ -187,29 +187,37 @@
     <section class="section methodology-section" id="methodology" aria-labelledby="methodology-title">
       <div class="shell">
         <div class="section-heading">
-          <div><span class="section-overline">AI-NATIVE SDLC</span><h2 class="section-title" id="methodology-title" data-zh="規格、Agent 與工程驗證" data-en="Specification, Agents &amp; Verification">規格、Agent 與工程驗證</h2></div>
-          <p class="section-intro" data-zh="規格先行、Agent 協作、工程驗證。" data-en="Specification-led, agent-assisted and verified.">規格先行、Agent 協作、工程驗證。</p>
+          <div><span class="section-overline">AI-NATIVE SDLC</span><h2 class="section-title" id="methodology-title" data-zh="AI 原生軟體工程" data-en="AI-native Software Engineering">AI 原生軟體工程</h2></div>
+          <p class="section-intro" data-zh="以 PackingAutoRecorder 為驗證案例：開發效率、品質證據與安全治理。" data-en="Practiced through PackingAutoRecorder: development, quality evidence and safe governance.">以 PackingAutoRecorder 為驗證案例：開發效率、品質證據與安全治理。</p>
         </div>
         <div class="method-grid">
-          <article class="method-card">
-            <span class="method-index">01 / SPECIFICATION</span>
-            <h3 data-zh="規格先行" data-en="Specification-led Development">規格先行</h3>
-            <p data-zh="定義需求、驗收條件與可追蹤任務。" data-en="Define requirements, acceptance criteria and traceable tasks.">定義需求、驗收條件與可追蹤任務。</p>
-            <div class="method-tags"><span>SDD</span><span>Acceptance</span></div>
+          <article class="method-card" data-framework="development">
+            <span class="method-index">01 / DEVELOPMENT FRAMEWORK</span>
+            <h3 data-zh="開發框架" data-en="Development Framework">開發框架</h3>
+            <p data-zh="規格與任務驅動 Agent 實作，維持架構一致性。" data-en="Drive agent implementation through specifications and issues, with architectural consistency.">規格與任務驅動 Agent 實作，維持架構一致性。</p>
+            <div class="method-tags"><span>SDD</span><span>Issue-driven</span><span>Agentic Coding</span><span>Git</span></div>
+            <p class="method-evidence" data-zh="已建立：規格、任務與 Agent 協作。" data-en="Established: specifications, issues and agent collaboration.">已建立：規格、任務與 Agent 協作。</p>
           </article>
-          <article class="method-card">
-            <span class="method-index">02 / AGENTIC CODING</span>
-            <h3>Agentic Coding</h3>
-            <p data-zh="以 Coding Agent 協助分析、實作與除錯。" data-en="Use coding agents for analysis, implementation and debugging.">以 Coding Agent 協助分析、實作與除錯。</p>
-            <div class="method-tags"><span>Codex</span><span>Human Review</span></div>
+          <article class="method-card" data-framework="quality">
+            <span class="method-index">02 / QUALITY ASSURANCE FRAMEWORK</span>
+            <h3 data-zh="品質框架" data-en="Quality Assurance Framework">品質框架</h3>
+            <p data-zh="用可追溯的測試與交付證據確認成果。" data-en="Verify outcomes using traceable testing and delivery evidence.">用可追溯的測試與交付證據確認成果。</p>
+            <div class="method-tags"><span>Automated Testing</span><span>CI/CD</span><span>HCU</span><span>Telemetry</span></div>
+            <p class="method-evidence" data-zh="已驗證：測試、建置與私人版本交付。實機閉環仍在驗證。" data-en="Validated: tests, builds and private releases. Hardware feedback loop remains in validation.">已驗證：測試、建置與私人版本交付。實機閉環仍在驗證。</p>
           </article>
-          <article class="method-card">
-            <span class="method-index">03 / VERIFICATION</span>
-            <h3 data-zh="驗證與交付" data-en="Verification &amp; Delivery">驗證與交付</h3>
-            <p data-zh="以測試、CI/CD 與實機驗收確認成果。" data-en="Verify outcomes with tests, CI/CD and hardware acceptance.">以測試、CI/CD 與實機驗收確認成果。</p>
-            <div class="method-tags"><span>Testing</span><span>CI/CD</span></div>
+          <article class="method-card" data-framework="governance">
+            <span class="method-index">03 / GOVERNANCE FRAMEWORK</span>
+            <h3 data-zh="治理框架" data-en="Governance Framework">治理框架</h3>
+            <p data-zh="限制高風險操作，建立可信任的交付邊界。" data-en="Bound high-risk actions and establish trusted delivery controls.">限制高風險操作，建立可信任的交付邊界。</p>
+            <div class="method-tags"><span>Signing</span><span>Policy Gate</span><span>Human Approval</span></div>
+            <p class="method-evidence" data-zh="已驗證：簽章與發布政策。權限、資安與稽核仍待深化。" data-en="Validated: signing and release policy. Access, security and auditing remain development goals.">已驗證：簽章與發布政策。權限、資安與稽核仍待深化。</p>
           </article>
         </div>
+        <div class="research-focus method-roadmap">
+          <span class="research-focus-label">NEXT / ENTERPRISE-READY</span>
+          <div class="research-focus-copy"><strong data-zh="先安全轉換，再加速開發" data-en="Safe transition first, then faster development">先安全轉換，再加速開發</strong><p data-zh="後續重點：資料治理、最小權限、資安掃描、稽核、回滾與效益衡量。" data-en="Next priorities: data governance, least privilege, security scanning, audit, rollback and engineering metrics.">後續重點：資料治理、最小權限、資安掃描、稽核、回滾與效益衡量。</p></div>
+        </div>
+        <p class="method-disclaimer" data-zh="三框架為個人專案整理方法，非業界統一標準；企業級治理尚在深化。" data-en="This is a project-based organizing model, not an industry standard or a claim of enterprise readiness.">三框架為個人專案整理方法，非業界統一標準；企業級治理尚在深化。</p>
       </div>
     </section>
     <section class="section experience-section" id="experience" aria-labelledby="experience-title">
