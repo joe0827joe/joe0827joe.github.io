@@ -197,7 +197,7 @@ try {
   }
   assert.ok(htmlSource.includes('SIMULATION') && htmlSource.includes('−9.2%'), 'Research shows the simulated outcome');
   assert.ok(htmlSource.includes('FIELD VALIDATION') && htmlSource.includes('−7%'), 'Research shows the field-verified outcome');
-  assert.match(await desktop.locator('#contact').innerText(), /電腦視覺|computer vision/i);
+  assert.match(await desktop.locator('#contact').innerText(), /機器視覺|machine vision/i);
   assert.equal(await desktop.locator('.case-result').count(), 2, 'Research contains the two validated outcome figures');
   assert.equal(await desktop.locator('#impact').count(), 0, 'Remove duplicated metric section');
   assert.equal(await desktop.locator('#approach').count(), 0, 'Remove repeated capability cards');
