@@ -744,3 +744,12 @@ html.motion-forced-off .motion-reveal{
   .method-card{padding:24px}
   .research-focus{padding:20px}
 }
+
+
+/* Portfolio positioning: compact four-part capability map */
+.hero-capabilities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:720px;margin:24px 0 20px}
+.hero-capability{display:flex;flex-direction:column;gap:5px;min-width:0;padding:12px 14px;border:1px solid rgba(225,245,239,.16);border-radius:12px;background:rgba(255,255,255,.045)}
+.capability-label{color:var(--mint);font-size:.63rem;font-weight:800;letter-spacing:.15em;line-height:1.4}
+.hero-capability strong{color:#f1faf8;font-size:.88rem;line-height:1.45;overflow-wrap:anywhere}
+@media(max-width:720px){.hero-capabilities{gap:8px;margin:20px 0 18px}.hero-capability{padding:10px 11px}.hero-capability strong{font-size:.78rem;line-height:1.4}}
+@media(max-width:380px){.hero-capability strong{font-size:.74rem}}

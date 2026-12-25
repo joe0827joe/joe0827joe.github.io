@@ -19,7 +19,7 @@ const resume = JSON.parse(fs.readFileSync(path.join(root, 'data/resume.json'), '
 assert.equal(resume.experience[0].title.zh, 'AI 數據工程師');
 assert.equal(resume.experience[1].end, '2026/09');
 assert.equal(resume.experience[0].end.zh, '2026/12');
-assert.equal(resume.profile.title.en, 'Applied AI & Computer Vision');
+assert.equal(resume.profile.title.en, 'Machine Vision & Applied Engineering');
 assert.ok(resume.projects.some(project => project.name.en.includes('Anime4K')));
 assert.ok(resume.projects.some(project => project.name.en === 'PackingAutoRecorder'));
 assert.ok(!JSON.stringify(resume.projects).includes('AOI'), 'Unfinished AOI concept must not appear as a completed résumé project');
@@ -31,11 +31,14 @@ assert.ok(html.includes('styles.css?v=20261225-portfolio-v2') &&
 assert.ok(!/id="motion-(replay|toggle|preference-note)"/.test(html),
   'Portfolio should never display developer-facing animation controls');
 for (const snippet of [
-  '從影像演算法出發，', '解決真實工程問題。',
-  '以電腦視覺為主軸，結合數學最佳化與軟體工程。',
-  '國立臺北科技大學 · 自動化科技碩士',
-  '研究與演算法', '專案實作'
-]) assert.ok(html.includes(snippet), 'Missing user-approved hero copy: ' + snippet);
+  'TOWARD PHYSICAL AI', '從感知出發，', '走向智慧系統。',
+  'Physical AI', 'Machine Vision &amp; Spatial Perception',
+  'Surrogate Modeling &amp; Optimization', 'AI-native SDLC',
+  '國立臺北科技大學 · 自動化科技碩士', '研究與演算法', '專案實作'
+]) assert.ok(html.includes(snippet), 'Missing user-approved positioning copy: ' + snippet);
+assert.ok(resume.profile.summary.zh.includes('Physical AI') && resume.profile.summary.zh.includes('空間感知'));
+assert.ok(!/Physical AI 專家|Physical AI expert/i.test(resume.profile.summary.zh + resume.profile.summary.en),
+  'Physical AI must be framed as a development direction, not a claimed specialization');
 
 
 const portraitAsset = path.join(root, 'assets/joe-hsu-profile.webp');
@@ -149,7 +152,7 @@ try {
   desktop.on('pageerror', err => errors.push('desktop: ' + err.message));
   await desktop.goto(pageURL, { waitUntil: 'domcontentloaded' });
   await desktop.evaluate(() => document.fonts.ready);
-  assert.match(await desktop.locator('#hero-title').innerText(), /從影像演算法出發|From vision algorithms/);
+  assert.match(await desktop.locator('#hero-title').innerText(), /從感知出發|From Perception/);
   // Motion should feel subtle on normal devices, without hiding page content.
   await desktop.waitForFunction(() => document.documentElement.classList.contains('motion-enabled'));
   assert.match(
@@ -160,6 +163,8 @@ try {
   assert.equal(await desktop.locator('.project-card.motion-reveal').count(), 2);
   assert.equal(await desktop.locator('.hero-headline-line').count(), 2);
   assert.equal(await desktop.locator('.hero-narrative p').count(), 1);
+  assert.equal(await desktop.locator('.hero-capability').count(), 4);
+  assert.match(await desktop.locator('#methodology-title').innerText(), /規格、Agent 與工程驗證|Specification, Agents & Verification/);
   assert.equal(await desktop.locator('#motion-replay, #motion-toggle, #motion-preference-note').count(), 0);
   assert.equal(await desktop.locator('.hero-buttons a').count(), 2);
   assert.equal(await desktop.locator('.hero-buttons a[href="#case-study"]').count(), 1);
@@ -246,7 +251,7 @@ try {
   await desktop.locator('[data-language="en"]').click();
   assert.equal(await desktop.locator('html').getAttribute('lang'), 'en');
   assert.equal(await desktop.locator('[data-language="en"]').getAttribute('aria-pressed'), 'true');
-  assert.match(await desktop.locator('#hero-title').innerText(), /From vision algorithms/);
+  assert.match(await desktop.locator('#hero-title').innerText(), /From Perception/);
   assert.equal(await desktop.locator('.hero-buttons a[href="#projects"]').count(), 1);
   await desktop.locator('[data-language="zh"]').click();
   assert.equal(await desktop.locator('.header-resume').getAttribute('href'), 'resume.html');
@@ -269,7 +274,8 @@ try {
   await mobile.locator('#mobile-menu a[href="#projects"]').click();
   assert.equal(await mobile.locator('#mobile-menu').isVisible(), false);
   await mobile.locator('[data-language="en"]').click();
-  assert.match(await mobile.locator('#hero-title').innerText(), /From vision algorithms/);
+  assert.match(await mobile.locator('#hero-title').innerText(), /From Perception/);
+  assert.equal(await mobile.locator('.hero-capability').count(), 4);
   // Test more than one iPhone width, languages, and the smallest 320px viewport.
   // Global overflow:hidden can hide a bug; inspect visible text/card bounds, not just scrollWidth.
   for (const width of [320, 360, 375, 390, 430, 768, 1024]) {
@@ -280,7 +286,7 @@ try {
         const vw = document.documentElement.clientWidth;
         const selectors = [
           '.brand','.header-actions','.hero-main','.hero h1','.hero-headline-line',
-          '.hero-story','.hero-conviction','.hero-belief','.hero-buttons','.portrait-showcase','.portrait-frame',
+          '.hero-story','.hero-conviction','.hero-belief','.hero-capabilities','.hero-capability','.hero-buttons','.portrait-showcase','.portrait-frame',
           '.portrait-caption','.metric','.metric-label','.section-heading',
           '.value-card','.value-card h3','.case-grid','.case-main',
           '.case-diagram','.diagram-block','.case-result','.case-method',

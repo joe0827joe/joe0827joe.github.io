@@ -6,8 +6,8 @@
     },
     "englishName": "Joe Hsu",
     "title": {
-      "zh": "Applied AI & Computer Vision",
-      "en": "Applied AI & Computer Vision"
+      "zh": "機器視覺與應用工程",
+      "en": "Machine Vision & Applied Engineering"
     },
     "location": {
       "zh": "新北市, 台灣",
@@ -18,26 +18,27 @@
     "github": "https://github.com/joe0827joe",
     "portfolio": "https://joe0827joe.github.io/",
     "summary": {
-      "zh": "北科大自動化科技碩士，具機械工程背景。研究涵蓋資料中心冷卻代理模型與多目標最佳化；實作包含 C# 影像處理演算法及 Python 軟體自動化。持續深化電腦視覺演算法與 Agent 輔助工程開發。",
-      "en": "M.S. in Automation Technology with a mechanical engineering background. Research in data-center cooling surrogates and multi-objective optimization, with implementation experience in C# image processing and Python automation. Currently deepening computer-vision algorithms and agent-assisted engineering."
+      "zh": "北科大自動化科技碩士，具機械工程背景。正以機器視覺與空間感知為專業發展主軸，並以代理模型及多目標最佳化研究形成差異化。具 C# 影像處理與軟體自動化實作經驗，持續朝 Physical AI 發展，採用 AI-native SDLC 建立可驗證的工程交付。",
+      "en": "M.S. in Automation Technology with a mechanical engineering background. Developing in machine vision and spatial perception, with research in surrogate modeling and multi-objective optimization as a differentiator. Hands-on in C# image processing and software automation; pursuing Physical AI through an AI-native SDLC focused on verifiable delivery."
     }
   },
   "skills": [
     {
       "label": {
-        "zh": "Computer Vision & Image Processing",
-        "en": "Computer Vision & Image Processing"
+        "zh": "機器視覺與影像處理",
+        "en": "Vision & Image Processing"
       },
       "items": [
-        "Image Processing",
+        "C# Image Processing",
         "Image Enhancement",
+        "Sobel",
         "OpenCV"
       ]
     },
     {
       "label": {
-        "zh": "Optimization & Modeling",
-        "en": "Optimization & Modeling"
+        "zh": "代理模型與最佳化",
+        "en": "Modeling & Optimization"
       },
       "items": [
         "Surrogate Modeling",
@@ -48,29 +49,28 @@
     },
     {
       "label": {
-        "zh": "Software Engineering",
-        "en": "Software Engineering"
+        "zh": "AI-native SDLC",
+        "en": "AI-native SDLC"
       },
       "items": [
-        "C#",
-        "Python",
-        "C++",
-        "API / DB Integration",
-        "Git",
+        "SDD",
+        "Agentic Coding",
+        "Automated Testing",
         "CI/CD",
-        "Automated Testing"
+        "GitHub Actions"
       ]
     },
     {
       "label": {
-        "zh": "AI & Data",
-        "en": "AI & Data"
+        "zh": "軟體與系統整合",
+        "en": "Software & Integration"
       },
       "items": [
-        "Machine Learning",
-        "Model Evaluation",
-        "Time Series",
-        "Agentic Coding"
+        "Python",
+        "C#",
+        "C++",
+        "API / DB Integration",
+        "Git"
       ]
     }
   ],
