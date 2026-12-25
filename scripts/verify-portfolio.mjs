@@ -19,6 +19,10 @@ const resume = JSON.parse(fs.readFileSync(path.join(root, 'data/resume.json'), '
 assert.equal(resume.experience[0].title.zh, 'AI 數據工程師');
 assert.equal(resume.experience[1].end, '2026/09');
 assert.equal(resume.experience[0].end.zh, '2026/12');
+assert.equal(resume.profile.title.en, 'Applied AI & Computer Vision');
+assert.ok(resume.projects.some(project => project.name.en.includes('Anime4K')));
+assert.ok(resume.projects.some(project => project.name.en === 'PackingAutoRecorder'));
+assert.ok(!JSON.stringify(resume.projects).includes('AOI'), 'Unfinished AOI concept must not appear as a completed résumé project');
 assert.ok(html.includes('9.2%') && html.includes('7%'));
 assert.ok(!html.includes('2023/07 – 至今'));
 assert.ok(html.includes('<body id="top">') && !html.includes('<header class="site-header" id="top">'), 'Return-to-top target must not be the sticky header');
