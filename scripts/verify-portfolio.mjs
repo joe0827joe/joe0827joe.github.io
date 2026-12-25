@@ -326,11 +326,11 @@ try {
   }
   await mobile.setViewportSize({ width: 390, height: 844 });
   await mobile.locator('[data-language="en"]').click();
+  await mobile.emulateMedia({ reducedMotion: 'reduce' });
   await mobile.evaluate(() => scrollTo(0, 0));
   await mobile.screenshot({ path: path.join(outDir, 'mobile-en.png'), fullPage: true, animations: 'disabled' });
   await mobile.locator('[data-language="zh"]').click();
   await mobile.screenshot({ path: path.join(outDir, 'mobile-zh.png'), fullPage: true, animations: 'disabled' });
-  await mobile.emulateMedia({ reducedMotion: 'reduce' });
   await mobile.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
   await mobile.waitForFunction(() => window.scrollY > 500);
   await mobile.locator('.site-footer .back-to-top').click();
