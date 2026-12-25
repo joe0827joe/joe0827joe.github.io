@@ -18,20 +18,21 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const resume = JSON.parse(fs.readFileSync(path.join(root, 'data/resume.json'), 'utf8'));
 assert.equal(resume.experience[0].title.zh, 'AI 數據工程師');
 assert.equal(resume.experience[1].end, '2026/09');
+assert.equal(resume.experience[0].end.zh, '2026/12');
 assert.ok(html.includes('9.2%') && html.includes('7%'));
 assert.ok(!html.includes('2023/07 – 至今'));
 assert.ok(html.includes('<body id="top">') && !html.includes('<header class="site-header" id="top">'), 'Return-to-top target must not be the sticky header');
-assert.ok(html.includes('styles.css?v=20261025-motion-v7') &&
-  html.includes('script.js?v=20261025-motion-v7'), 'New styles and scripts must bypass previously cached asset URLs');
+assert.ok(html.includes('styles.css?v=20261225-portfolio-v2') &&
+  html.includes('script.js?v=20261225-portfolio-v2'), 'New styles and scripts must bypass previously cached asset URLs');
 assert.ok(!/id="motion-(replay|toggle|preference-note)"/.test(html),
   'Portfolio should never display developer-facing animation controls');
 for (const snippet of [
-  '我不是從 AI 開始，', '而是從真實的工程問題開始。',
-  '從機械製造、車用研發，到最佳化研究、軟體自動化與工業 AI',
-  '如何把複雜的問題看清楚，找到更好的解法，並讓改善真正發生。',
-  '我相信技術的價值，不在於使用了多先進的工具',
-  '現任廣達電腦智慧工廠 AI 數據工程師',
-  '查看代表研究', '探索我的作品'
+  '從影像與數學建模出發，', '打造可驗證的智慧系統。',
+  '具機械工程與自動化科技背景，研究與實作涵蓋影像處理',
+  '我重視演算法原理、適用條件與失效邊界',
+  '目前持續深化電腦視覺演算法',
+  '國立臺北科技大學 · 自動化科技碩士',
+  '查看研究與演算法', '查看工程專案'
 ]) assert.ok(html.includes(snippet), 'Missing user-approved hero copy: ' + snippet);
 
 
@@ -47,7 +48,11 @@ for (const token of ['9.2%', '7%', '15%', '10%']) {
 }
 assert.ok(!html.includes('github.com/ematchorganization/WMS_Center'), 'Never expose private WMS source URL in portfolio');
 assert.ok(!(JSON.stringify(resume).includes('github.com/ematchorganization/WMS_Center')), 'Private WMS URL must not appear in resume PDF source');
-assert.ok(html.includes('class="project-private-note"'), 'Internal software case study should remain visible without a source link');
+assert.ok(html.includes('class="project-private-note"'), 'Ongoing software project should be marked without a public source link');
+assert.ok(html.includes('Anime4K') && html.includes('Sobel') && html.includes('Unsharp Mask') && html.includes('LockBits'), 'Anime4K should demonstrate concrete image-processing algorithms');
+assert.ok(html.includes('PackingAutoRecorder') && html.includes('Field pilot validation'), 'PackingAutoRecorder should be presented as an ongoing engineering project');
+assert.ok(html.includes('id="methodology"') && html.includes('Agentic Coding') && html.includes('Verification &amp; Delivery'), 'Engineering methodology section should be present');
+assert.ok(!html.includes('PCB Hybrid AOI') && !html.includes('CommerceOS'), 'Unfinished or non-public projects must not appear as portfolio projects');
 
 for (const href of ['resume.html', 'Joe_Hsu_Resume_ZH.pdf', 'Joe_Hsu_Resume_EN.pdf', 'styles.css', 'script.js', 'assets/joe-hsu-profile.webp']) {
   assert.ok(fs.existsSync(path.join(root, href)), 'Missing linked asset: ' + href);
@@ -142,7 +147,7 @@ try {
   desktop.on('pageerror', err => errors.push('desktop: ' + err.message));
   await desktop.goto(pageURL, { waitUntil: 'domcontentloaded' });
   await desktop.evaluate(() => document.fonts.ready);
-  assert.match(await desktop.locator('#hero-title').innerText(), /我不是從 AI 開始|I didn't start with AI/);
+  assert.match(await desktop.locator('#hero-title').innerText(), /從影像與數學建模出發|From vision and mathematical modeling/);
   // Motion should feel subtle on normal devices, without hiding page content.
   await desktop.waitForFunction(() => document.documentElement.classList.contains('motion-enabled'));
   assert.match(
@@ -150,7 +155,7 @@ try {
     /hero-arrive/,
     'Hero has a real CSS entrance animation'
   );
-  assert.equal(await desktop.locator('.project-card.motion-reveal').count(), 3);
+  assert.equal(await desktop.locator('.project-card.motion-reveal').count(), 2);
   assert.equal(await desktop.locator('.hero-headline-line').count(), 2);
   assert.equal(await desktop.locator('.hero-narrative p').count(), 3);
   assert.equal(await desktop.locator('#motion-replay, #motion-toggle, #motion-preference-note').count(), 0);
@@ -185,11 +190,12 @@ try {
   }
   assert.ok(htmlSource.includes('SIMULATION') && htmlSource.includes('−9.2%'), 'Research shows the simulated outcome');
   assert.ok(htmlSource.includes('FIELD VALIDATION') && htmlSource.includes('−7%'), 'Research shows the field-verified outcome');
-  assert.match(await desktop.locator('#contact').innerText(), /工程與 AI 經驗|engineering and AI work/i);
+  assert.match(await desktop.locator('#contact').innerText(), /電腦視覺|computer vision/i);
   assert.equal(await desktop.locator('.case-result').count(), 2, 'Research contains the two validated outcome figures');
   assert.equal(await desktop.locator('#impact').count(), 0, 'Remove duplicated metric section');
   assert.equal(await desktop.locator('#approach').count(), 0, 'Remove repeated capability cards');
-  assert.equal(await desktop.locator('.project-card').count(), 3);
+  assert.equal(await desktop.locator('.project-card').count(), 2);
+  assert.equal(await desktop.locator('.method-card').count(), 3);
   assert.equal(await desktop.locator('.portrait-caption').count(), 0, 'No repeated portrait identity labels');
   assert.equal(await desktop.locator('.hero-mini').count(), 0, 'No second skills list in the hero');
   assert.equal(await desktop.locator('.case-method').count(), 0, 'Diagram is the single model pipeline illustration');
@@ -238,7 +244,7 @@ try {
   await desktop.locator('[data-language="en"]').click();
   assert.equal(await desktop.locator('html').getAttribute('lang'), 'en');
   assert.equal(await desktop.locator('[data-language="en"]').getAttribute('aria-pressed'), 'true');
-  assert.match(await desktop.locator('#hero-title').innerText(), /I didn't start with AI/);
+  assert.match(await desktop.locator('#hero-title').innerText(), /From vision and mathematical modeling/);
   assert.equal(await desktop.locator('.hero-buttons a[href="#projects"]').count(), 1);
   await desktop.locator('[data-language="zh"]').click();
   assert.equal(await desktop.locator('.header-resume').getAttribute('href'), 'resume.html');
@@ -261,7 +267,7 @@ try {
   await mobile.locator('#mobile-menu a[href="#projects"]').click();
   assert.equal(await mobile.locator('#mobile-menu').isVisible(), false);
   await mobile.locator('[data-language="en"]').click();
-  assert.match(await mobile.locator('#hero-title').innerText(), /I didn't start with AI/);
+  assert.match(await mobile.locator('#hero-title').innerText(), /From vision and mathematical modeling/);
   // Test more than one iPhone width, languages, and the smallest 320px viewport.
   // Global overflow:hidden can hide a bug; inspect visible text/card bounds, not just scrollWidth.
   for (const width of [320, 360, 375, 390, 430, 768, 1024]) {
@@ -276,7 +282,7 @@ try {
           '.portrait-caption','.metric','.metric-label','.section-heading',
           '.value-card','.value-card h3','.case-grid','.case-main',
           '.case-diagram','.diagram-block','.case-result','.case-method',
-          '.project-card','.project-card h3','.career-entry','.career-details',
+          '.project-card','.project-card h3','.method-card','.research-focus','.career-entry','.career-details',
           '.contact-email','.contact-email strong','.footer-inner'
         ];
         const outliers = [];

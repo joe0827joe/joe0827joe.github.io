@@ -3,8 +3,8 @@
   'use strict';
   const validLanguages = new Set(['zh', 'en']);
   const titles = {
-    zh: '許應良 Joe Hsu｜AI / Machine Learning Engineer',
-    en: 'Joe Hsu | AI / Machine Learning Engineer'
+    zh: '許應良 Joe Hsu｜Applied AI & Computer Vision',
+    en: 'Joe Hsu | Applied AI & Computer Vision'
   };
   const langButtons = Array.from(document.querySelectorAll('[data-language]'));
   const translatable = Array.from(document.querySelectorAll('[data-zh][data-en]'));
@@ -132,7 +132,7 @@
   // frame, which previously made the animation impossible to notice.
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const motionTargets = [...document.querySelectorAll(
-    '.section-heading, .case-main, .case-diagram, .project-card, ' +
+    '.section-heading, .case-main, .case-diagram, .project-card, .method-card, ' +
     '.career-entry, .experience-aside, .contact-layout'
   )];
   const revealObserver = typeof IntersectionObserver === 'function'
