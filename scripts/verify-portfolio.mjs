@@ -30,7 +30,9 @@ assert.ok(packingRecorderProject.stack.includes('Python') && packingRecorderProj
   'PackingAutoRecorder must be represented as Python + C++ / DirectShow');
 assert.ok(!packingRecorderProject.stack.includes('C#'),
   'C# must not be attributed to PackingAutoRecorder');
-const packingRecorderCard = html.match(/<h3>PackingAutoRecorder<\/h3>([\\s\\S]*?)<\/article>/)?.[1] ?? '';
+const packingRecorderCardStart = html.indexOf('<h3>PackingAutoRecorder</h3>');
+const packingRecorderCardEnd = html.indexOf('</article>', packingRecorderCardStart);
+const packingRecorderCard = html.slice(packingRecorderCardStart, packingRecorderCardEnd);
 assert.ok(packingRecorderCard.includes('<span>Python</span>') &&
   packingRecorderCard.includes('<span>C++ / DirectShow</span>'),
   'Homepage PackingAutoRecorder card must show Python + C++ / DirectShow');
