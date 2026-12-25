@@ -22,6 +22,20 @@ assert.equal(resume.experience[0].end.zh, '2026/12');
 assert.equal(resume.profile.title.en, 'Machine Vision & Applied Engineering');
 assert.ok(resume.projects.some(project => project.name.en.includes('Anime4K')));
 assert.ok(resume.projects.some(project => project.name.en === 'PackingAutoRecorder'));
+const anime4kProject = resume.projects.find(project => project.name.en.includes('Anime4K'));
+const packingRecorderProject = resume.projects.find(project => project.name.en === 'PackingAutoRecorder');
+assert.ok(anime4kProject.stack.includes('C#') && anime4kProject.stack.includes('.NET 9'),
+  'C# / .NET 9 should remain attributed to Anime4K');
+assert.ok(packingRecorderProject.stack.includes('Python') && packingRecorderProject.stack.includes('C++ / DirectShow'),
+  'PackingAutoRecorder must be represented as Python + C++ / DirectShow');
+assert.ok(!packingRecorderProject.stack.includes('C#'),
+  'C# must not be attributed to PackingAutoRecorder');
+const packingRecorderCard = html.match(/<h3>PackingAutoRecorder<\/h3>([\\s\\S]*?)<\/article>/)?.[1] ?? '';
+assert.ok(packingRecorderCard.includes('<span>Python</span>') &&
+  packingRecorderCard.includes('<span>C++ / DirectShow</span>'),
+  'Homepage PackingAutoRecorder card must show Python + C++ / DirectShow');
+assert.ok(!packingRecorderCard.includes('<span>C#</span>'),
+  'Homepage must not show C# as a PackingAutoRecorder technology');
 assert.ok(!JSON.stringify(resume.projects).includes('AOI'), 'Unfinished AOI concept must not appear as a completed résumé project');
 assert.ok(html.includes('9.2%') && html.includes('7%'));
 assert.ok(!html.includes('2023/07 – 至今'));
