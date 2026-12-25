@@ -6,8 +6,8 @@
     },
     "englishName": "Joe Hsu",
     "title": {
-      "zh": "AI / Machine Learning Engineer｜Industrial AI・Optimization",
-      "en": "AI / Machine Learning Engineer | Industrial AI & Optimization"
+      "zh": "機器視覺與應用工程",
+      "en": "Machine Vision & Applied Engineering"
     },
     "location": {
       "zh": "新北市, 台灣",
@@ -18,62 +18,58 @@
     "github": "https://github.com/joe0827joe",
     "portfolio": "https://joe0827joe.github.io/",
     "summary": {
-      "zh": "北科大自動化科技碩士，具機械工程背景。現任廣達電腦 AI 數據工程師，評估設備時序資料與 Machine Learning 應用可行性；具資料中心冷卻最佳化研究、Python 營運自動化、AOI 模型評估及車用 LED 研發驗證經驗。",
-      "en": "AI Data Engineer at Quanta with an M.S. in Automation Technology and a mechanical engineering background. Experienced in equipment time-series assessment, ML feasibility, data-center cooling research, Python automation, AOI evaluation and automotive LED R&D."
+      "zh": "北科大自動化科技碩士，具機械工程背景。正以機器視覺與空間感知為專業發展主軸，並以代理模型及多目標最佳化研究形成差異化。具 C# 影像處理與軟體自動化實作經驗，持續朝 Physical AI 發展，採用 AI-native SDLC 建立可驗證的工程交付。",
+      "en": "M.S. in Automation Technology with a mechanical engineering background. Developing in machine vision and spatial perception, with research in surrogate modeling and multi-objective optimization as a differentiator. Hands-on in C# image processing and software automation; pursuing Physical AI through an AI-native SDLC focused on verifiable delivery."
     }
   },
   "skills": [
     {
       "label": {
-        "zh": "Machine Learning",
-        "en": "Machine Learning"
+        "zh": "機器視覺與影像處理",
+        "en": "Vision & Image Processing"
       },
       "items": [
-        "Machine Learning",
-        "Data Analysis",
-        "Model Evaluation",
-        "Time Series",
-        "AOI"
+        "C# Image Processing",
+        "Image Enhancement",
+        "Sobel"
       ]
     },
     {
       "label": {
-        "zh": "Python / Software",
-        "en": "Python / Software"
+        "zh": "代理模型與最佳化",
+        "en": "Modeling & Optimization"
+      },
+      "items": [
+        "Surrogate Modeling",
+        "DE-MRBFNN",
+        "NSGA-III",
+        "Multi-objective Optimization"
+      ]
+    },
+    {
+      "label": {
+        "zh": "AI-native SDLC",
+        "en": "AI-native SDLC"
+      },
+      "items": [
+        "SDD",
+        "Agentic Coding",
+        "Automated Testing",
+        "CI/CD",
+        "GitHub Actions"
+      ]
+    },
+    {
+      "label": {
+        "zh": "軟體與系統整合",
+        "en": "Software & Integration"
       },
       "items": [
         "Python",
-        "Data Processing",
-        "API Integration",
-        "Git",
-        "Docker",
-        "CI/CD"
-      ]
-    },
-    {
-      "label": {
-        "zh": "Optimization",
-        "en": "Optimization"
-      },
-      "items": [
-        "DE",
-        "GA",
-        "NSGA-II / III",
-        "DE-MRBFNN",
-        "Surrogate Modeling"
-      ]
-    },
-    {
-      "label": {
-        "zh": "Industrial AI",
-        "en": "Industrial AI"
-      },
-      "items": [
-        "Data Quality",
-        "SCADA Collaboration",
-        "Smart Manufacturing",
-        "NPI",
-        "APQP / AEC-Q"
+        "C#",
+        "C++",
+        "API / DB Integration",
+        "Git"
       ]
     }
   ],
@@ -93,28 +89,24 @@
       },
       "start": "2026/10",
       "end": {
-        "zh": "至今",
-        "en": "Present"
+        "zh": "2026/12",
+        "en": "2026/12"
       },
       "bullets": [
         {
-          "zh": "與 SCADA、自動化及設備團隊協作，定義設備資料欄位、時間戳記、取樣頻率與資料品質需求",
-          "en": "Work with SCADA, automation and equipment teams on data fields, timestamps, sampling frequency and quality requirements"
+          "zh": "盤點智慧工廠設備時序資料與品質，評估異常偵測、設備健康度及能源管理等 ML 應用可行性",
+          "en": "Reviewed equipment time-series data and quality for ML feasibility in anomaly detection, equipment health and energy management"
         },
         {
-          "zh": "盤點設備時序與製造資料，進行探索與品質檢查，評估異常偵測、設備健康度、預測維護與能源管理的 Machine Learning 可行性",
-          "en": "Explore equipment time series and manufacturing data; assess ML feasibility for anomaly detection, equipment health, predictive maintenance and energy management"
-        },
-        {
-          "zh": "規劃模型驗證方式及與智慧工廠平台、Dashboard、告警系統整合的後續方向",
-          "en": "Plan model validation and potential integration with smart-factory platforms, dashboards and alerting systems"
+          "zh": "與 SCADA、自動化及設備團隊協作，釐清資料欄位、時間戳記與取樣頻率",
+          "en": "Worked with SCADA and equipment teams on data fields, timestamps and sampling"
         }
       ]
     },
     {
       "title": {
-        "zh": "AI 軟體工程師",
-        "en": "AI Software Engineer"
+        "zh": "軟體與自動化開發",
+        "en": "Software & Automation Developer"
       },
       "company": {
         "zh": "易豐購企業社",
@@ -128,16 +120,16 @@
       "end": "2026/09",
       "bullets": [
         {
-          "zh": "以 Python 建構倉儲、庫存、補貨及商品主資料的內部自動化與資料處理工具",
-          "en": "Developed Python tools for warehouse operations, inventory, replenishment and product master data"
+          "zh": "以 Python 開發倉儲、庫存、補貨及商品資料處理工具",
+          "en": "Developed Python tools for warehouse, inventory, replenishment and product data"
         },
         {
-          "zh": "整合跨平台資料與規則型決策邏輯，開發文字分類及客服輔助等 AI workflow",
-          "en": "Integrated cross-platform data and rule-based decision support; developed text classification and customer-service AI workflows"
+          "zh": "整合跨平台資料與規則型決策流程，支援日常營運",
+          "en": "Integrated cross-platform data and rule-based workflows for operations"
         },
         {
-          "zh": "以功能規格、日誌、回歸測試與 CI/CD 流程改善系統的可驗證性及維護性",
-          "en": "Improved testability and maintainability through specifications, logging, regression tests and CI/CD"
+          "zh": "以規格、日誌、回歸測試與 CI/CD 改善系統維護性",
+          "en": "Improved maintainability through specifications, logs, regression tests and CI/CD"
         }
       ]
     },
@@ -171,8 +163,8 @@
   "projects": [
     {
       "name": {
-        "zh": "資料中心冷卻 AI 代理模型與最佳化",
-        "en": "AI Surrogate Model for Data Center Cooling"
+        "zh": "資料中心冷卻最佳化研究",
+        "en": "Data-center Cooling Optimization"
       },
       "featured": true,
       "stack": [
@@ -184,52 +176,58 @@
       "link": null,
       "bullets": [
         {
-          "zh": "以 DE-MRBFNN 建立冷卻參數代理模型，結合 NSGA-III 尋找多目標較佳解。",
-          "en": "Developed a DE-MRBFNN cooling surrogate and used NSGA-III for multi-objective optimization."
+          "zh": "以 DE-MRBFNN 建立冷卻代理模型，結合 NSGA-III 進行多目標最佳化。",
+          "en": "Built a DE-MRBFNN cooling surrogate and applied NSGA-III for multi-objective optimization."
         },
         {
-          "zh": "使用 CFD 模擬與實際場域測試，分別驗證模型與冷卻效益。",
-          "en": "Evaluated the cooling configurations through CFD simulation and field testing."
+          "zh": "分別透過 CFD 模擬與場域測試驗證模型及冷卻效益。",
+          "en": "Evaluated the model and outcomes through CFD simulation and field testing."
         }
       ]
     },
     {
       "name": {
-        "zh": "IC 載板 AOI 瑕疵辨識與模型評估",
-        "en": "IC Substrate AOI Model Evaluation"
+        "zh": "Anime4K 風格影像強化",
+        "en": "Anime4K-inspired Image Enhancement"
       },
       "featured": false,
       "stack": [
-        "Machine Learning",
-        "AOI",
-        "Feature Analysis",
-        "Model Evaluation"
+        "C#",
+        ".NET 9",
+        "WinForms",
+        "Sobel",
+        "LockBits"
       ],
-      "link": null,
+      "link": "https://github.com/joe0827joe/Anime4K_C_Sharp",
       "bullets": [
         {
-          "zh": "參與影像標註、特徵分析、模型訓練與評估，理解漏判率與誤判成本",
-          "en": "Participated in image labeling, feature analysis, training and evaluation, with attention to missed defects and false alarms"
+          "zh": "以亮度與 Sobel 梯度遮罩、方向性混合及邊緣保護實作影像強化。",
+          "en": "Implemented image enhancement with luminance/Sobel masks, directional blending and edge protection."
+        },
+        {
+          "zh": "加入線性空間混色、Unsharp Mask 與 LockBits 像素處理。",
+          "en": "Added linear-light mixing, Unsharp Mask and LockBits pixel processing."
         }
       ]
     },
     {
       "name": {
-        "zh": "Python 營運自動化與決策支援",
-        "en": "Python Operations Automation & Decision Support"
+        "zh": "PackingAutoRecorder",
+        "en": "PackingAutoRecorder"
       },
       "featured": false,
       "stack": [
-        "Python",
-        "API",
-        "Data Workflow",
-        "CI/CD"
+        "C#",
+        "C++ / DirectShow",
+        "Windows",
+        "CI/CD",
+        "Telemetry"
       ],
       "link": null,
       "bullets": [
         {
-          "zh": "針對倉儲、庫存與補貨作業設計資料流程、規則判斷、測試與系統維護機制",
-          "en": "Designed data workflows, rule-based logic, tests and maintenance practices for warehouse, inventory and replenishment processes"
+          "zh": "開發條碼觸發錄影工具，持續完善攝影機生命週期、安裝更新、CI/CD、實機驗收與 Telemetry；目前進行現場 Pilot 驗證。",
+          "en": "Built a barcode-triggered Windows recording tool; ongoing work covers camera lifecycle, installer/updater, CI/CD, hardware acceptance and telemetry during a field pilot."
         }
       ]
     }

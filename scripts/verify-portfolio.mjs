@@ -18,21 +18,27 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const resume = JSON.parse(fs.readFileSync(path.join(root, 'data/resume.json'), 'utf8'));
 assert.equal(resume.experience[0].title.zh, 'AI 數據工程師');
 assert.equal(resume.experience[1].end, '2026/09');
+assert.equal(resume.experience[0].end.zh, '2026/12');
+assert.equal(resume.profile.title.en, 'Machine Vision & Applied Engineering');
+assert.ok(resume.projects.some(project => project.name.en.includes('Anime4K')));
+assert.ok(resume.projects.some(project => project.name.en === 'PackingAutoRecorder'));
+assert.ok(!JSON.stringify(resume.projects).includes('AOI'), 'Unfinished AOI concept must not appear as a completed résumé project');
 assert.ok(html.includes('9.2%') && html.includes('7%'));
 assert.ok(!html.includes('2023/07 – 至今'));
 assert.ok(html.includes('<body id="top">') && !html.includes('<header class="site-header" id="top">'), 'Return-to-top target must not be the sticky header');
-assert.ok(html.includes('styles.css?v=20261025-motion-v7') &&
-  html.includes('script.js?v=20261025-motion-v7'), 'New styles and scripts must bypass previously cached asset URLs');
+assert.ok(html.includes('styles.css?v=20261225-portfolio-v2') &&
+  html.includes('script.js?v=20261225-portfolio-v2'), 'New styles and scripts must bypass previously cached asset URLs');
 assert.ok(!/id="motion-(replay|toggle|preference-note)"/.test(html),
   'Portfolio should never display developer-facing animation controls');
 for (const snippet of [
-  '我不是從 AI 開始，', '而是從真實的工程問題開始。',
-  '從機械製造、車用研發，到最佳化研究、軟體自動化與工業 AI',
-  '如何把複雜的問題看清楚，找到更好的解法，並讓改善真正發生。',
-  '我相信技術的價值，不在於使用了多先進的工具',
-  '現任廣達電腦智慧工廠 AI 數據工程師',
-  '查看代表研究', '探索我的作品'
-]) assert.ok(html.includes(snippet), 'Missing user-approved hero copy: ' + snippet);
+  'TOWARD PHYSICAL AI', '從感知出發，', '走向智慧系統。',
+  'Physical AI', 'Machine Vision &amp; Spatial Perception',
+  'Surrogate Modeling &amp; Optimization', 'AI-native SDLC',
+  '國立臺北科技大學 · 自動化科技碩士', '研究與演算法', '專案實作'
+]) assert.ok(html.includes(snippet), 'Missing user-approved positioning copy: ' + snippet);
+assert.ok(resume.profile.summary.zh.includes('Physical AI') && resume.profile.summary.zh.includes('空間感知'));
+assert.ok(!/Physical AI 專家|Physical AI expert/i.test(resume.profile.summary.zh + resume.profile.summary.en),
+  'Physical AI must be framed as a development direction, not a claimed specialization');
 
 
 const portraitAsset = path.join(root, 'assets/joe-hsu-profile.webp');
@@ -47,7 +53,11 @@ for (const token of ['9.2%', '7%', '15%', '10%']) {
 }
 assert.ok(!html.includes('github.com/ematchorganization/WMS_Center'), 'Never expose private WMS source URL in portfolio');
 assert.ok(!(JSON.stringify(resume).includes('github.com/ematchorganization/WMS_Center')), 'Private WMS URL must not appear in resume PDF source');
-assert.ok(html.includes('class="project-private-note"'), 'Internal software case study should remain visible without a source link');
+assert.ok(html.includes('class="project-private-note"'), 'Ongoing software project should be marked without a public source link');
+assert.ok(html.includes('Anime4K') && html.includes('Sobel') && html.includes('Unsharp Mask') && html.includes('LockBits'), 'Anime4K should demonstrate concrete image-processing algorithms');
+assert.ok(html.includes('PackingAutoRecorder') && html.includes('Pilot validation'), 'PackingAutoRecorder should be presented as an ongoing engineering project');
+assert.ok(html.includes('id="methodology"') && html.includes('Agentic Coding') && html.includes('Verification &amp; Delivery'), 'Engineering methodology section should be present');
+assert.ok(!html.includes('PCB Hybrid AOI') && !html.includes('CommerceOS'), 'Unfinished or non-public projects must not appear as portfolio projects');
 
 for (const href of ['resume.html', 'Joe_Hsu_Resume_ZH.pdf', 'Joe_Hsu_Resume_EN.pdf', 'styles.css', 'script.js', 'assets/joe-hsu-profile.webp']) {
   assert.ok(fs.existsSync(path.join(root, href)), 'Missing linked asset: ' + href);
@@ -142,7 +152,7 @@ try {
   desktop.on('pageerror', err => errors.push('desktop: ' + err.message));
   await desktop.goto(pageURL, { waitUntil: 'domcontentloaded' });
   await desktop.evaluate(() => document.fonts.ready);
-  assert.match(await desktop.locator('#hero-title').innerText(), /我不是從 AI 開始|I didn't start with AI/);
+  assert.match(await desktop.locator('#hero-title').innerText(), /從感知出發|From Perception/);
   // Motion should feel subtle on normal devices, without hiding page content.
   await desktop.waitForFunction(() => document.documentElement.classList.contains('motion-enabled'));
   assert.match(
@@ -150,9 +160,11 @@ try {
     /hero-arrive/,
     'Hero has a real CSS entrance animation'
   );
-  assert.equal(await desktop.locator('.project-card.motion-reveal').count(), 3);
+  assert.equal(await desktop.locator('.project-card.motion-reveal').count(), 2);
   assert.equal(await desktop.locator('.hero-headline-line').count(), 2);
-  assert.equal(await desktop.locator('.hero-narrative p').count(), 3);
+  assert.equal(await desktop.locator('.hero-narrative p').count(), 1);
+  assert.equal(await desktop.locator('.hero-capability').count(), 4);
+  assert.match(await desktop.locator('#methodology-title').innerText(), /規格、Agent 與工程驗證|Specification, Agents & Verification/);
   assert.equal(await desktop.locator('#motion-replay, #motion-toggle, #motion-preference-note').count(), 0);
   assert.equal(await desktop.locator('.hero-buttons a').count(), 2);
   assert.equal(await desktop.locator('.hero-buttons a[href="#case-study"]').count(), 1);
@@ -185,11 +197,12 @@ try {
   }
   assert.ok(htmlSource.includes('SIMULATION') && htmlSource.includes('−9.2%'), 'Research shows the simulated outcome');
   assert.ok(htmlSource.includes('FIELD VALIDATION') && htmlSource.includes('−7%'), 'Research shows the field-verified outcome');
-  assert.match(await desktop.locator('#contact').innerText(), /工程與 AI 經驗|engineering and AI work/i);
+  assert.match(await desktop.locator('#contact').innerText(), /機器視覺|machine vision/i);
   assert.equal(await desktop.locator('.case-result').count(), 2, 'Research contains the two validated outcome figures');
   assert.equal(await desktop.locator('#impact').count(), 0, 'Remove duplicated metric section');
   assert.equal(await desktop.locator('#approach').count(), 0, 'Remove repeated capability cards');
-  assert.equal(await desktop.locator('.project-card').count(), 3);
+  assert.equal(await desktop.locator('.project-card').count(), 2);
+  assert.equal(await desktop.locator('.method-card').count(), 3);
   assert.equal(await desktop.locator('.portrait-caption').count(), 0, 'No repeated portrait identity labels');
   assert.equal(await desktop.locator('.hero-mini').count(), 0, 'No second skills list in the hero');
   assert.equal(await desktop.locator('.case-method').count(), 0, 'Diagram is the single model pipeline illustration');
@@ -238,9 +251,11 @@ try {
   await desktop.locator('[data-language="en"]').click();
   assert.equal(await desktop.locator('html').getAttribute('lang'), 'en');
   assert.equal(await desktop.locator('[data-language="en"]').getAttribute('aria-pressed'), 'true');
-  assert.match(await desktop.locator('#hero-title').innerText(), /I didn't start with AI/);
+  assert.match(await desktop.locator('#hero-title').innerText(), /From Perception/);
+  assert.equal(await desktop.title(), 'Joe Hsu | Toward Physical AI');
   assert.equal(await desktop.locator('.hero-buttons a[href="#projects"]').count(), 1);
   await desktop.locator('[data-language="zh"]').click();
+  assert.equal(await desktop.title(), '許應良 Joe Hsu｜Toward Physical AI');
   assert.equal(await desktop.locator('.header-resume').getAttribute('href'), 'resume.html');
 
   const noJavaScript = await browser.newPage({ viewport: { width: 1280, height: 800 }, javaScriptEnabled: false });
@@ -261,7 +276,8 @@ try {
   await mobile.locator('#mobile-menu a[href="#projects"]').click();
   assert.equal(await mobile.locator('#mobile-menu').isVisible(), false);
   await mobile.locator('[data-language="en"]').click();
-  assert.match(await mobile.locator('#hero-title').innerText(), /I didn't start with AI/);
+  assert.match(await mobile.locator('#hero-title').innerText(), /From Perception/);
+  assert.equal(await mobile.locator('.hero-capability').count(), 4);
   // Test more than one iPhone width, languages, and the smallest 320px viewport.
   // Global overflow:hidden can hide a bug; inspect visible text/card bounds, not just scrollWidth.
   for (const width of [320, 360, 375, 390, 430, 768, 1024]) {
@@ -272,11 +288,11 @@ try {
         const vw = document.documentElement.clientWidth;
         const selectors = [
           '.brand','.header-actions','.hero-main','.hero h1','.hero-headline-line',
-          '.hero-story','.hero-conviction','.hero-belief','.hero-buttons','.portrait-showcase','.portrait-frame',
+          '.hero-story','.hero-conviction','.hero-belief','.hero-capabilities','.hero-capability','.hero-buttons','.portrait-showcase','.portrait-frame',
           '.portrait-caption','.metric','.metric-label','.section-heading',
           '.value-card','.value-card h3','.case-grid','.case-main',
           '.case-diagram','.diagram-block','.case-result','.case-method',
-          '.project-card','.project-card h3','.career-entry','.career-details',
+          '.project-card','.project-card h3','.method-card','.research-focus','.career-entry','.career-details',
           '.contact-email','.contact-email strong','.footer-inner'
         ];
         const outliers = [];
@@ -316,11 +332,11 @@ try {
   }
   await mobile.setViewportSize({ width: 390, height: 844 });
   await mobile.locator('[data-language="en"]').click();
+  await mobile.emulateMedia({ reducedMotion: 'reduce' });
   await mobile.evaluate(() => scrollTo(0, 0));
   await mobile.screenshot({ path: path.join(outDir, 'mobile-en.png'), fullPage: true, animations: 'disabled' });
   await mobile.locator('[data-language="zh"]').click();
   await mobile.screenshot({ path: path.join(outDir, 'mobile-zh.png'), fullPage: true, animations: 'disabled' });
-  await mobile.emulateMedia({ reducedMotion: 'reduce' });
   await mobile.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
   await mobile.waitForFunction(() => window.scrollY > 500);
   await mobile.locator('.site-footer .back-to-top').click();
