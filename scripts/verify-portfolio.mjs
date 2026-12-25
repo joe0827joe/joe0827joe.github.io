@@ -31,12 +31,10 @@ assert.ok(html.includes('styles.css?v=20261225-portfolio-v2') &&
 assert.ok(!/id="motion-(replay|toggle|preference-note)"/.test(html),
   'Portfolio should never display developer-facing animation controls');
 for (const snippet of [
-  '從影像與數學建模出發，', '打造可驗證的智慧系統。',
-  '具機械工程與自動化科技背景，研究與實作涵蓋影像處理',
-  '我重視演算法原理、適用條件與失效邊界',
-  '目前持續深化電腦視覺演算法',
+  '從影像演算法出發，', '解決真實工程問題。',
+  '以電腦視覺為主軸，結合數學最佳化與軟體工程。',
   '國立臺北科技大學 · 自動化科技碩士',
-  '查看研究與演算法', '查看工程專案'
+  '研究與演算法', '專案實作'
 ]) assert.ok(html.includes(snippet), 'Missing user-approved hero copy: ' + snippet);
 
 
@@ -151,7 +149,7 @@ try {
   desktop.on('pageerror', err => errors.push('desktop: ' + err.message));
   await desktop.goto(pageURL, { waitUntil: 'domcontentloaded' });
   await desktop.evaluate(() => document.fonts.ready);
-  assert.match(await desktop.locator('#hero-title').innerText(), /從影像與數學建模出發|From vision and mathematical modeling/);
+  assert.match(await desktop.locator('#hero-title').innerText(), /從影像演算法出發|From vision algorithms/);
   // Motion should feel subtle on normal devices, without hiding page content.
   await desktop.waitForFunction(() => document.documentElement.classList.contains('motion-enabled'));
   assert.match(
@@ -161,7 +159,7 @@ try {
   );
   assert.equal(await desktop.locator('.project-card.motion-reveal').count(), 2);
   assert.equal(await desktop.locator('.hero-headline-line').count(), 2);
-  assert.equal(await desktop.locator('.hero-narrative p').count(), 3);
+  assert.equal(await desktop.locator('.hero-narrative p').count(), 1);
   assert.equal(await desktop.locator('#motion-replay, #motion-toggle, #motion-preference-note').count(), 0);
   assert.equal(await desktop.locator('.hero-buttons a').count(), 2);
   assert.equal(await desktop.locator('.hero-buttons a[href="#case-study"]').count(), 1);
@@ -248,7 +246,7 @@ try {
   await desktop.locator('[data-language="en"]').click();
   assert.equal(await desktop.locator('html').getAttribute('lang'), 'en');
   assert.equal(await desktop.locator('[data-language="en"]').getAttribute('aria-pressed'), 'true');
-  assert.match(await desktop.locator('#hero-title').innerText(), /From vision and mathematical modeling/);
+  assert.match(await desktop.locator('#hero-title').innerText(), /From vision algorithms/);
   assert.equal(await desktop.locator('.hero-buttons a[href="#projects"]').count(), 1);
   await desktop.locator('[data-language="zh"]').click();
   assert.equal(await desktop.locator('.header-resume').getAttribute('href'), 'resume.html');
@@ -271,7 +269,7 @@ try {
   await mobile.locator('#mobile-menu a[href="#projects"]').click();
   assert.equal(await mobile.locator('#mobile-menu').isVisible(), false);
   await mobile.locator('[data-language="en"]').click();
-  assert.match(await mobile.locator('#hero-title').innerText(), /From vision and mathematical modeling/);
+  assert.match(await mobile.locator('#hero-title').innerText(), /From vision algorithms/);
   // Test more than one iPhone width, languages, and the smallest 320px viewport.
   // Global overflow:hidden can hide a bug; inspect visible text/card bounds, not just scrollWidth.
   for (const width of [320, 360, 375, 390, 430, 768, 1024]) {
