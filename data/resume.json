@@ -6,8 +6,8 @@
     },
     "englishName": "Joe Hsu",
     "title": {
-      "zh": "Applied AI & Computer Vision｜Optimization & Software Engineering",
-      "en": "Applied AI & Computer Vision | Optimization & Software Engineering"
+      "zh": "Applied AI & Computer Vision",
+      "en": "Applied AI & Computer Vision"
     },
     "location": {
       "zh": "新北市, 台灣",
@@ -18,8 +18,8 @@
     "github": "https://github.com/joe0827joe",
     "portfolio": "https://joe0827joe.github.io/",
     "summary": {
-      "zh": "北科大自動化科技碩士，具機械工程背景。研究涵蓋資料中心冷卻系統代理模型與多目標最佳化；實作包含 C# 影像處理演算法及 Python 軟體開發與自動化。持續深化電腦視覺演算法，並運用 Agentic Coding、規格化開發與自動化測試提升工程實作效率。",
-      "en": "M.S. in Automation Technology with a mechanical engineering background. Research in surrogate modeling and multi-objective optimization for data-center cooling; implementation experience in C# image-processing algorithms and Python software automation. Currently deepening computer-vision knowledge while applying agentic coding, specification-led workflows and automated testing."
+      "zh": "北科大自動化科技碩士，具機械工程背景。研究涵蓋資料中心冷卻代理模型與多目標最佳化；實作包含 C# 影像處理演算法及 Python 軟體自動化。持續深化電腦視覺演算法與 Agent 輔助工程開發。",
+      "en": "M.S. in Automation Technology with a mechanical engineering background. Research in data-center cooling surrogates and multi-objective optimization, with implementation experience in C# image processing and Python automation. Currently deepening computer-vision algorithms and agent-assisted engineering."
     }
   },
   "skills": [
@@ -31,7 +31,6 @@
       "items": [
         "Image Processing",
         "Image Enhancement",
-        "Sobel / Gradient Analysis",
         "OpenCV"
       ]
     },
@@ -43,7 +42,6 @@
       "items": [
         "Surrogate Modeling",
         "DE-MRBFNN",
-        "Differential Evolution",
         "NSGA-III",
         "Multi-objective Optimization"
       ]
@@ -57,9 +55,8 @@
         "C#",
         "Python",
         "C++",
-        "API Integration",
+        "API / DB Integration",
         "Git",
-        "Docker",
         "CI/CD",
         "Automated Testing"
       ]
@@ -72,8 +69,7 @@
       "items": [
         "Machine Learning",
         "Model Evaluation",
-        "Time Series Analysis",
-        "Data Analysis",
+        "Time Series",
         "Agentic Coding"
       ]
     }
@@ -99,12 +95,12 @@
       },
       "bullets": [
         {
-          "zh": "參與智慧工廠設備時序資料盤點與品質檢查，評估異常偵測、設備健康度及能源管理等 Machine Learning 應用可行性",
-          "en": "Reviewed smart-factory equipment time-series data and quality, assessing ML feasibility for anomaly detection, equipment health and energy management"
+          "zh": "盤點智慧工廠設備時序資料與品質，評估異常偵測、設備健康度及能源管理等 ML 應用可行性",
+          "en": "Reviewed equipment time-series data and quality for ML feasibility in anomaly detection, equipment health and energy management"
         },
         {
-          "zh": "與 SCADA、自動化及設備團隊協作，釐清資料欄位、時間戳記、取樣頻率及後續驗證需求",
-          "en": "Worked with SCADA, automation and equipment teams to clarify data fields, timestamps, sampling frequency and validation needs"
+          "zh": "與 SCADA、自動化及設備團隊協作，釐清資料欄位、時間戳記與取樣頻率",
+          "en": "Worked with SCADA and equipment teams on data fields, timestamps and sampling"
         }
       ]
     },
@@ -125,16 +121,16 @@
       "end": "2026/09",
       "bullets": [
         {
-          "zh": "以 Python 建構倉儲、庫存、補貨及商品主資料的內部自動化與資料處理工具",
-          "en": "Developed Python tools for warehouse operations, inventory, replenishment and product master data"
+          "zh": "以 Python 開發倉儲、庫存、補貨及商品資料處理工具",
+          "en": "Developed Python tools for warehouse, inventory, replenishment and product data"
         },
         {
-          "zh": "整合跨平台資料與規則型決策邏輯，開發文字分類及客服輔助等 AI workflow",
-          "en": "Integrated cross-platform data and rule-based decision support; developed text classification and customer-service AI workflows"
+          "zh": "整合跨平台資料與規則型決策流程，支援日常營運",
+          "en": "Integrated cross-platform data and rule-based workflows for operations"
         },
         {
-          "zh": "以功能規格、日誌、回歸測試與 CI/CD 流程改善系統的可驗證性及維護性",
-          "en": "Improved testability and maintainability through specifications, logging, regression tests and CI/CD"
+          "zh": "以規格、日誌、回歸測試與 CI/CD 改善系統維護性",
+          "en": "Improved maintainability through specifications, logs, regression tests and CI/CD"
         }
       ]
     },
@@ -168,8 +164,8 @@
   "projects": [
     {
       "name": {
-        "zh": "資料中心冷卻系統代理模型與最佳化",
-        "en": "Data-center Cooling Surrogate Modeling & Optimization"
+        "zh": "資料中心冷卻最佳化研究",
+        "en": "Data-center Cooling Optimization"
       },
       "featured": true,
       "stack": [
@@ -181,19 +177,19 @@
       "link": null,
       "bullets": [
         {
-          "zh": "以 DE-MRBFNN 建立冷卻參數代理模型，結合 NSGA-III 尋找多目標較佳解。",
-          "en": "Developed a DE-MRBFNN cooling surrogate and used NSGA-III for multi-objective optimization."
+          "zh": "以 DE-MRBFNN 建立冷卻代理模型，結合 NSGA-III 進行多目標最佳化。",
+          "en": "Built a DE-MRBFNN cooling surrogate and applied NSGA-III for multi-objective optimization."
         },
         {
-          "zh": "分別透過 CFD 模擬與實際場域測試驗證模型及冷卻效益。",
-          "en": "Evaluated the model and cooling outcomes through CFD simulation and field testing."
+          "zh": "分別透過 CFD 模擬與場域測試驗證模型及冷卻效益。",
+          "en": "Evaluated the model and outcomes through CFD simulation and field testing."
         }
       ]
     },
     {
       "name": {
-        "zh": "Anime4K 風格影像強化演算法",
-        "en": "Anime4K-inspired Image Enhancement Algorithm"
+        "zh": "Anime4K 風格影像強化",
+        "en": "Anime4K-inspired Image Enhancement"
       },
       "featured": false,
       "stack": [
@@ -206,19 +202,19 @@
       "link": "https://github.com/joe0827joe/Anime4K_C_Sharp",
       "bullets": [
         {
-          "zh": "以亮度與 Sobel 梯度遮罩、方向性三點混合、線性空間混色及邊緣保護實作影像強化流程。",
-          "en": "Implemented an enhancement pipeline using luminance and Sobel-gradient masks, directional blending, linear-light mixing and edge protection."
+          "zh": "以亮度與 Sobel 梯度遮罩、方向性混合及邊緣保護實作影像強化。",
+          "en": "Implemented image enhancement with luminance/Sobel masks, directional blending and edge protection."
         },
         {
-          "zh": "加入 Unsharp Mask 與可調迭代參數，並以 LockBits 進行 CPU 像素處理。",
-          "en": "Added Unsharp Mask sharpening and adjustable iterations, with CPU pixel processing via LockBits."
+          "zh": "加入線性空間混色、Unsharp Mask 與 LockBits 像素處理。",
+          "en": "Added linear-light mixing, Unsharp Mask and LockBits pixel processing."
         }
       ]
     },
     {
       "name": {
-        "zh": "PackingAutoRecorder 桌面錄影系統",
-        "en": "PackingAutoRecorder Desktop Recording System"
+        "zh": "PackingAutoRecorder",
+        "en": "PackingAutoRecorder"
       },
       "featured": false,
       "stack": [
@@ -231,12 +227,8 @@
       "link": null,
       "bullets": [
         {
-          "zh": "開發條碼事件觸發錄影工具，處理攝影機擷取、資源生命週期與錄影穩定性。",
-          "en": "Developed a barcode-triggered recording tool, working on camera capture, resource lifecycle and recording reliability."
-        },
-        {
-          "zh": "持續完善安裝更新、CI/CD、實機驗收與 Telemetry；目前為現場 Pilot 持續驗證。",
-          "en": "Continuing installer/updater, CI/CD, hardware acceptance and telemetry work; currently undergoing field-pilot validation."
+          "zh": "開發條碼觸發錄影工具，持續完善攝影機生命週期、安裝更新、CI/CD、實機驗收與 Telemetry；目前進行現場 Pilot 驗證。",
+          "en": "Built a barcode-triggered Windows recording tool; ongoing work covers camera lifecycle, installer/updater, CI/CD, hardware acceptance and telemetry during a field pilot."
         }
       ]
     }
