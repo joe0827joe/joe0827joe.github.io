@@ -19,24 +19,29 @@ const resume = JSON.parse(fs.readFileSync(path.join(root, 'data/resume.json'), '
 assert.equal(resume.experience[0].title.zh, 'AI 數據工程師');
 assert.equal(resume.experience[1].end, '2026/09');
 assert.equal(resume.experience[0].end.zh, '2026/12');
-assert.equal(resume.profile.title.en, 'Machine Vision & Applied Engineering');
+assert.equal(resume.profile.title.en, 'Image Algorithms & Computer Vision');
 assert.ok(resume.projects.some(project => project.name.en.includes('Anime4K')));
-assert.ok(resume.projects.some(project => project.name.en === 'PackingAutoRecorder'));
+assert.ok(!resume.projects.some(project => project.name.en === 'PackingAutoRecorder'));
+assert.equal(resume.experience[1].title.zh, '軟體工程師');
+assert.equal(resume.experience[1].title.en, 'Software Engineer');
+assert.ok(JSON.stringify(resume.skills).includes('C++（基礎）') && JSON.stringify(resume.skills).includes('C++ (Foundational)'));
+assert.ok(JSON.stringify(resume.skills).includes('TOEIC 550'));
+assert.ok(!JSON.stringify(resume.skills).includes('SQL'));
 assert.ok(!JSON.stringify(resume.projects).includes('AOI'), 'Unfinished AOI concept must not appear as a completed résumé project');
 assert.ok(html.includes('9.2%') && html.includes('7%'));
 assert.ok(!html.includes('2023/07 – 至今'));
 assert.ok(html.includes('<body id="top">') && !html.includes('<header class="site-header" id="top">'), 'Return-to-top target must not be the sticky header');
-assert.ok(html.includes('styles.css?v=20261225-portfolio-v2') &&
-  html.includes('script.js?v=20261225-portfolio-v2'), 'New styles and scripts must bypass previously cached asset URLs');
+assert.ok(html.includes('styles.css?v=20261231-profile-sync') &&
+  html.includes('script.js?v=20261231-profile-sync'), 'New styles and scripts must bypass previously cached asset URLs');
 assert.ok(!/id="motion-(replay|toggle|preference-note)"/.test(html),
   'Portfolio should never display developer-facing animation controls');
 for (const snippet of [
   'TOWARD PHYSICAL AI', '從感知出發，', '走向智慧系統。',
-  'Physical AI', 'Machine Vision &amp; Spatial Perception',
+  'Physical AI', 'Image Algorithms &amp; Computer Vision',
   'Surrogate Modeling &amp; Optimization', 'AI-native SDLC',
   '國立臺北科技大學 · 自動化科技碩士', '研究與演算法', '專案實作'
 ]) assert.ok(html.includes(snippet), 'Missing user-approved positioning copy: ' + snippet);
-assert.ok(resume.profile.summary.zh.includes('Physical AI') && resume.profile.summary.zh.includes('空間感知'));
+assert.ok(resume.profile.summary.zh.includes('Physical AI') && resume.profile.summary.zh.includes('影像演算法'));
 assert.ok(!/Physical AI 專家|Physical AI expert/i.test(resume.profile.summary.zh + resume.profile.summary.en),
   'Physical AI must be framed as a development direction, not a claimed specialization');
 
@@ -53,9 +58,10 @@ for (const token of ['9.2%', '7%', '15%', '10%']) {
 }
 assert.ok(!html.includes('github.com/ematchorganization/WMS_Center'), 'Never expose private WMS source URL in portfolio');
 assert.ok(!(JSON.stringify(resume).includes('github.com/ematchorganization/WMS_Center')), 'Private WMS URL must not appear in resume PDF source');
-assert.ok(html.includes('class="project-private-note"'), 'Ongoing software project should be marked without a public source link');
+assert.ok(!html.includes('class="project-private-note"'), 'Private project card must not appear');
 assert.ok(html.includes('Anime4K') && html.includes('Sobel') && html.includes('Unsharp Mask') && html.includes('LockBits'), 'Anime4K should demonstrate concrete image-processing algorithms');
-assert.ok(html.includes('PackingAutoRecorder') && html.includes('Pilot validation'), 'PackingAutoRecorder should be presented as an ongoing engineering project');
+assert.ok(!html.includes('PackingAutoRecorder'), 'Commercial side project must not appear on the portfolio');
+assert.ok(html.includes('data-en="Software Engineer"') && html.includes('軟體工程師'));
 assert.ok(html.includes('id="methodology"') && html.includes('Agentic Coding') && html.includes('Verification &amp; Delivery'), 'Engineering methodology section should be present');
 assert.ok(!html.includes('PCB Hybrid AOI') && !html.includes('CommerceOS'), 'Unfinished or non-public projects must not appear as portfolio projects');
 
@@ -63,7 +69,7 @@ for (const href of ['resume.html', 'Joe_Hsu_Resume_ZH.pdf', 'Joe_Hsu_Resume_EN.p
   assert.ok(fs.existsSync(path.join(root, href)), 'Missing linked asset: ' + href);
 }
 
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, ...(process.env.PORTFOLIO_CHROMIUM_PATH ? { executablePath: process.env.PORTFOLIO_CHROMIUM_PATH } : {}) });
 const errors = [];
 try {
   // The shared ChatGPT link accidentally included #case-study and skipped
@@ -160,7 +166,7 @@ try {
     /hero-arrive/,
     'Hero has a real CSS entrance animation'
   );
-  assert.equal(await desktop.locator('.project-card.motion-reveal').count(), 2);
+  assert.equal(await desktop.locator('.project-card.motion-reveal').count(), 1);
   assert.equal(await desktop.locator('.hero-headline-line').count(), 2);
   assert.equal(await desktop.locator('.hero-narrative p').count(), 1);
   assert.equal(await desktop.locator('.hero-capability').count(), 4);
@@ -201,12 +207,12 @@ try {
   assert.equal(await desktop.locator('.case-result').count(), 2, 'Research contains the two validated outcome figures');
   assert.equal(await desktop.locator('#impact').count(), 0, 'Remove duplicated metric section');
   assert.equal(await desktop.locator('#approach').count(), 0, 'Remove repeated capability cards');
-  assert.equal(await desktop.locator('.project-card').count(), 2);
+  assert.equal(await desktop.locator('.project-card').count(), 1);
   assert.equal(await desktop.locator('.method-card').count(), 3);
   assert.equal(await desktop.locator('.portrait-caption').count(), 0, 'No repeated portrait identity labels');
   assert.equal(await desktop.locator('.hero-mini').count(), 0, 'No second skills list in the hero');
   assert.equal(await desktop.locator('.case-method').count(), 0, 'Diagram is the single model pipeline illustration');
-  assert.equal(await desktop.locator('.project-card').nth(1).locator('a').count(), 0, 'Private project must not link to repository');
+  assert.equal(await desktop.locator('.project-card').first().locator('a').count(), 1, 'Public algorithm project links to source');
   const portrait = desktop.locator('.portrait-showcase .portrait-photo');
   assert.equal(await portrait.count(), 1, 'Prominent hero portrait required');
   assert.ok(await portrait.evaluate(img => img.complete && img.naturalWidth >= 1100 && img.naturalHeight >= 1300), 'High-resolution original portrait must load');
@@ -252,11 +258,28 @@ try {
   assert.equal(await desktop.locator('html').getAttribute('lang'), 'en');
   assert.equal(await desktop.locator('[data-language="en"]').getAttribute('aria-pressed'), 'true');
   assert.match(await desktop.locator('#hero-title').innerText(), /From Perception/);
-  assert.equal(await desktop.title(), 'Joe Hsu | Toward Physical AI');
+  assert.equal(await desktop.title(), 'Joe Hsu | Image Algorithms & Computer Vision');
   assert.equal(await desktop.locator('.hero-buttons a[href="#projects"]').count(), 1);
   await desktop.locator('[data-language="zh"]').click();
-  assert.equal(await desktop.title(), '許應良 Joe Hsu｜Toward Physical AI');
+  assert.equal(await desktop.title(), '許應良 Joe Hsu｜Image Algorithms & Computer Vision');
   assert.equal(await desktop.locator('.header-resume').getAttribute('href'), 'resume.html');
+
+  // Follow the actual public résumé link and verify the generated bilingual copy.
+  await desktop.locator('.header-resume').click();
+  await desktop.waitForURL('**/resume.html');
+  await desktop.locator('#lang-zh').click();
+  assert.match(await desktop.locator('.resume-title').innerText(), /影像演算法與電腦視覺/);
+  assert.match(await desktop.locator('#resume').innerText(), /軟體工程師/);
+  assert.match(await desktop.locator('#resume').innerText(), /C\+\+（基礎）/);
+  assert.match(await desktop.locator('#resume').innerText(), /TOEIC 550/);
+  await desktop.locator('#lang-en').click();
+  assert.match(await desktop.locator('.resume-title').innerText(), /Image Algorithms & Computer Vision/);
+  assert.match(await desktop.locator('#resume').innerText(), /Software Engineer/);
+  assert.match(await desktop.locator('#resume').innerText(), /C\+\+ \(Foundational\)/);
+  assert.match(await desktop.locator('#resume').innerText(), /TOEIC 550/);
+  assert.doesNotMatch(await desktop.locator('#resume').innerText(), /PackingAutoRecorder|\bSQL\b/);
+  assert.equal(await desktop.locator('#btn-pdf-zh').getAttribute('href'), 'Joe_Hsu_Resume_ZH.pdf');
+  assert.equal(await desktop.locator('#btn-pdf-en').getAttribute('href'), 'Joe_Hsu_Resume_EN.pdf');
 
   const noJavaScript = await browser.newPage({ viewport: { width: 1280, height: 800 }, javaScriptEnabled: false });
   await noJavaScript.goto(pageURL, { waitUntil: 'load' });

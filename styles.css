@@ -122,7 +122,7 @@ ul,ol{padding:0;margin:0}
 .diagram-connector::after{content:"";position:absolute;bottom:0;left:-4px;border-left:3px solid transparent;border-right:3px solid transparent;border-top:5px solid #75b5a8}
 .diagram-foot{margin-top:auto}
 .project-section{background:#fff}
-.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.project-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .project-card{display:flex;flex-direction:column;min-height:420px;overflow:hidden;background:#fafaf7;border:1px solid #e2e8e7;border-radius:17px;padding:29px 28px 26px;transition:transform .25s,border-color .25s,box-shadow .25s}
 .project-card:hover{transform:translateY(-5px);border-color:#9bd3c0;box-shadow:var(--shadow)}
 .project-top{display:flex;align-items:center;justify-content:space-between;gap:14px}

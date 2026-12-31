@@ -72,7 +72,7 @@ function renderBody(data, { includePhone }) {
   const skills = (data.skills || [])
     .map(
       (s) =>
-        `<div class="skill-row"><strong>${span(s.label)}</strong><span>${esc(s.items.join(' · '))}</span></div>`
+        `<div class="skill-row"><strong>${span(s.label)}</strong><span>${span({ zh: s.items.map(item => bi(item).zh).join(' · '), en: s.items.map(item => bi(item).en).join(' · ') })}</span></div>`
     )
     .join('');
 
@@ -164,7 +164,7 @@ function writeResumeHtml(data) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>許應良｜一頁式履歷 · Joe Hsu Resume</title>
-  <meta name="description" content="許應良 (Joe Hsu) — Machine Vision, Spatial Perception, Surrogate Modeling, Optimization and AI-native SDLC; developing toward Physical AI.">
+  <meta name="description" content="許應良 (Joe Hsu) — Image Algorithms, Computer Vision, Surrogate Modeling, Optimization and AI-native SDLC; developing toward Physical AI.">
   <meta name="robots" content="noindex,follow">
   <link rel="canonical" href="https://joe0827joe.github.io/resume.html">
   <link rel="stylesheet" href="resume.css">
@@ -189,7 +189,7 @@ ${body}
 </body>
 </html>
 `;
-  fs.writeFileSync(HTML_OUT, html, 'utf8');
+  fs.writeFileSync(HTML_OUT, html.replace(/[ \t]+$/gm, ''), 'utf8');
   console.log('Wrote', path.relative(ROOT, HTML_OUT));
 }
 
@@ -247,7 +247,7 @@ async function main() {
   const data = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
   writeResumeHtml(data);
 
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.PORTFOLIO_CHROMIUM_PATH ? { executablePath: process.env.PORTFOLIO_CHROMIUM_PATH } : {});
   try {
     await exportPdf(browser, 'zh', PDF_ZH, data);
     await exportPdf(browser, 'en', PDF_EN, data);

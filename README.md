@@ -1,8 +1,8 @@
-# Joe Hsu｜Machine Vision & Applied Engineering
+# Joe Hsu｜Image Algorithms & Computer Vision
 
 雙語個人作品集與一頁式履歷網站。
 
-**職涯發展方向：** Toward Physical AI。以 **Machine Vision & Spatial Perception** 作為專業深化主軸，以 **Surrogate Modeling & Optimization** 作為已累積研究成果的差異化能力，並以 **AI-native SDLC** 呈現 Agent 協作、規格治理與工程驗證的方法。
+**職涯發展方向：** Toward Physical AI。以 **Image Algorithms & Computer Vision** 作為專業深化主軸，以 **Surrogate Modeling & Optimization** 作為已累積研究成果的差異化能力，並以 **AI-native SDLC** 呈現 Agent 協作、規格治理與工程驗證的方法。
 
 這個定位區分「已具備的實作／研究證據」與「持續深化的方向」：Physical AI 是發展目標，不代表已具備完整的機器人、ROS 2、Edge AI 或 Physical AI 產品交付經歷。
 
@@ -10,19 +10,18 @@
 
 | 區塊 | 展示重點 |
 |---|---|
-| Hero | Physical AI 發展方向、機器視覺／空間感知、最佳化研究、AI-native SDLC |
+| Hero | Physical AI 發展方向、影像演算法／電腦視覺、最佳化研究、AI-native SDLC |
 | Research | 資料中心冷卻系統代理模型與多目標最佳化研究 |
-| Algorithm & Engineering Projects | Anime4K 影像處理演算法實作、PackingAutoRecorder 軟體工程案例 |
+| Algorithm & Engineering Projects | Anime4K 影像處理演算法實作 |
 | Engineering Methodology | 規格先行、Agent 協作、測試與交付驗證 |
 | Experience & Education | 工作經歷與學術背景 |
 
 ## 精選案例
 
-- **Data-center Cooling Optimization** — DE-MRBFNN 代理模型、NSGA-III 多目標最佳化；清楚區分 CFD 模擬與場域驗證結果。
+- **Data-center Cooling Optimization** — DE 搜尋與精簡 MRBFNN 代理模型結構、NSGA-III 多目標最佳化；清楚區分 CFD 模擬與場域驗證結果。
 - **Anime4K-inspired Image Enhancement** — C# / .NET 9 實作；包含亮度與 Sobel 梯度遮罩、方向性混合、線性空間混色、邊緣保護、Unsharp Mask 與 LockBits 像素處理。原始碼：[Anime4K_C_Sharp](https://github.com/joe0827joe/Anime4K_C_Sharp)。
-- **PackingAutoRecorder** — 持續開發中的 Windows 桌面錄影系統，展示攝影機生命週期、安裝更新、CI/CD、實機驗收及 Telemetry 等工程工作。專案細節不公開，首頁僅呈現經確認可公開的高層次資訊。
 
-電腦視覺與空間感知是持續深化方向；不將尚未完成的研究或未驗證的能力包裝成成果。未完成的假設性題目不列為已完成作品；私人內部系統不公開程式碼、商業流程或未核准細節。
+影像演算法與電腦視覺是深化主軸，空間感知與 Physical AI 是長期發展方向；不將尚未完成的研究或未驗證的能力包裝成成果。未完成的假設性題目不列為已完成作品；私人內部系統不公開程式碼、商業流程或未核准細節。
 
 ## 技術與建置
 

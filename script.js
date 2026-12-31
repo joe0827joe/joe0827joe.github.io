@@ -3,8 +3,8 @@
   'use strict';
   const validLanguages = new Set(['zh', 'en']);
   const titles = {
-    zh: '許應良 Joe Hsu｜Toward Physical AI',
-    en: 'Joe Hsu | Toward Physical AI'
+    zh: '許應良 Joe Hsu｜Image Algorithms & Computer Vision',
+    en: 'Joe Hsu | Image Algorithms & Computer Vision'
   };
   const langButtons = Array.from(document.querySelectorAll('[data-language]'));
   const translatable = Array.from(document.querySelectorAll('[data-zh][data-en]'));
