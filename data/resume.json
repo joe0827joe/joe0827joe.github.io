@@ -6,8 +6,8 @@
     },
     "englishName": "Joe Hsu",
     "title": {
-      "zh": "機器視覺與應用工程",
-      "en": "Machine Vision & Applied Engineering"
+      "zh": "影像演算法與電腦視覺",
+      "en": "Image Algorithms & Computer Vision"
     },
     "location": {
       "zh": "新北市, 台灣",
@@ -18,8 +18,8 @@
     "github": "https://github.com/joe0827joe",
     "portfolio": "https://joe0827joe.github.io/",
     "summary": {
-      "zh": "北科大自動化科技碩士，具機械工程背景。正以機器視覺與空間感知為專業發展主軸，並以代理模型及多目標最佳化研究形成差異化。具 C# 影像處理與軟體自動化實作經驗，持續朝 Physical AI 發展，採用 AI-native SDLC 建立可驗證的工程交付。",
-      "en": "M.S. in Automation Technology with a mechanical engineering background. Developing in machine vision and spatial perception, with research in surrogate modeling and multi-objective optimization as a differentiator. Hands-on in C# image processing and software automation; pursuing Physical AI through an AI-native SDLC focused on verifiable delivery."
+      "zh": "北科大自動化科技碩士，具機械工程背景。以影像演算法與電腦視覺為專業深化主軸，具 C# 影像處理與 Python 自動化實作經驗，持續補強 C++ 與影像處理基礎。以代理模型、模型精簡與多目標最佳化研究形成差異化，採用 AI-native SDLC 建立可驗證的工程交付，長期朝 Physical AI 感知應用發展。",
+      "en": "M.S. in Automation Technology with a mechanical engineering background. Developing expertise in image algorithms and computer vision, with hands-on C# image processing and Python automation; strengthening C++ and image-processing fundamentals. Research in compact surrogate models and multi-objective optimization differentiates my work. I use AI-native SDLC for verifiable delivery and aim toward Physical AI perception applications."
     }
   },
   "skills": [
@@ -67,9 +67,21 @@
       "items": [
         "Python",
         "C#",
-        "C++",
+        {
+          "zh": "C++（基礎）",
+          "en": "C++ (Foundational)"
+        },
         "API / DB Integration",
         "Git"
+      ]
+    },
+    {
+      "label": {
+        "zh": "英文",
+        "en": "English"
+      },
+      "items": [
+        "TOEIC 550"
       ]
     }
   ],
@@ -105,8 +117,8 @@
     },
     {
       "title": {
-        "zh": "軟體與自動化開發",
-        "en": "Software & Automation Developer"
+        "zh": "軟體工程師",
+        "en": "Software Engineer"
       },
       "company": {
         "zh": "易豐購企業社",
@@ -176,8 +188,8 @@
       "link": null,
       "bullets": [
         {
-          "zh": "以 DE-MRBFNN 建立冷卻代理模型，結合 NSGA-III 進行多目標最佳化。",
-          "en": "Built a DE-MRBFNN cooling surrogate and applied NSGA-III for multi-objective optimization."
+          "zh": "以 DE 搜尋與精簡 MRBFNN 代理模型結構，結合 NSGA-III 進行冷卻系統多目標最佳化。",
+          "en": "Used DE to search and compact the MRBFNN surrogate architecture, then applied NSGA-III for multi-objective cooling optimization."
         },
         {
           "zh": "分別透過 CFD 模擬與場域測試驗證模型及冷卻效益。",
@@ -207,27 +219,6 @@
         {
           "zh": "加入線性空間混色、Unsharp Mask 與 LockBits 像素處理。",
           "en": "Added linear-light mixing, Unsharp Mask and LockBits pixel processing."
-        }
-      ]
-    },
-    {
-      "name": {
-        "zh": "PackingAutoRecorder",
-        "en": "PackingAutoRecorder"
-      },
-      "featured": false,
-      "stack": [
-        "C#",
-        "C++ / DirectShow",
-        "Windows",
-        "CI/CD",
-        "Telemetry"
-      ],
-      "link": null,
-      "bullets": [
-        {
-          "zh": "開發條碼觸發錄影工具，持續完善攝影機生命週期、安裝更新、CI/CD、實機驗收與 Telemetry；目前進行現場 Pilot 驗證。",
-          "en": "Built a barcode-triggered Windows recording tool; ongoing work covers camera lifecycle, installer/updater, CI/CD, hardware acceptance and telemetry during a field pilot."
         }
       ]
     }
